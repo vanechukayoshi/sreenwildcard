@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WC4 SSRP Pro - Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* =========================
+           GLOBAL & VARIABLES
+        ========================= */
+        :root {
+            --bg-base: #09090b;
+            --bg-glass: rgba(20, 20, 25, 0.65);
+            --bg-element: rgba(255, 255, 255, 0.03);
+            --bg-element-hover: rgba(255, 255, 255, 0.06);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(99, 102, 241, 0.4);
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.5);
+            --accent-secondary: #818cf8;
+            
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, #151520 0%, var(--bg-base) 80%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            letter-spacing: 0.2px;
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-base);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatPulse {
+            0%, 100% { box-shadow: 0 0 0 0 transparent; }
+            50% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.2); }
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+        .sidebar {
+            width: 400px;
+            min-width: 400px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            overflow-y: auto;
+            border-right: 1px solid var(--border-color);
+            animation: fadeUp 0.6s ease-out forwards;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        
+        .logo-area{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            margin-bottom:10px;
+        }
+
+        .logo-area img{
+            width:300px;
+            height:180px;
+            border-radius: 20px;
+            object-fit:cover;
+            filter: drop-shadow(0 0 12px rgba(99,102,241,0.6));
+            margin-bottom:12px;
+        }
+
+        .logo-area h1{
+            font-family:'Inter', sans-serif;
+            font-size:18px;
+            font-weight: 700;
+            letter-spacing:2px;
+            color:white;
+            text-align:center;
+            text-shadow:
+                0 0 10px rgba(99,102,241,0.5),
+                0 0 20px rgba(99,102,241,0.3);
+        }
+
+        .section-title {
+            position: relative;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: linear-gradient(
+                135deg,
+                rgba(99,102,241,0.18),
+                rgba(255,255,255,0.03)
+            );
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                0 0 12px rgba(99,102,241,0.18),
+                inset 0 0 12px rgba(255,255,255,0.02);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: 0.3s ease;
+        }
+
+        .section-title:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow:
+                0 0 20px rgba(99,102,241,0.35),
+                inset 0 0 16px rgba(255,255,255,0.04);
+        }
+
+        .section-title::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #818cf8;
+            box-shadow:
+                0 0 10px #818cf8,
+                0 0 20px #6366f1;
+        }
+
+        .drop-zone {
+            background: var(--bg-element);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone:hover {
+            border-color: var(--border-glow);
+            background: var(--bg-element-hover);
+            transform: translateY(-2px);
+        }
+
+        .drop-zone h3 {
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .drop-zone p {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .control-group {
+            background: var(--bg-element);
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            border: 1px solid transparent;
+            transition: var(--transition-smooth);
+            margin-bottom: 10px;
+        }
+
+        .control-group:hover {
+            background: var(--bg-element-hover);
+            border-color: var(--border-color);
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Kustom Pseudo-Select (Button yang bertingkah seperti Select) */
+        .custom-select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            text-align: left;
+            outline: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px top 50%;
+            background-size: 10px auto;
+        }
+
+        .custom-select:focus, .custom-select:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--text-main);
+            cursor: pointer;
+            border: 2px solid var(--accent-primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+            transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+            background: var(--accent-primary);
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+            transition: var(--transition-smooth);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-left: -12px;
+        }
+
+        .checkbox-item:hover {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.03);
+        }
+
+        input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            cursor: pointer;
+            display: grid;
+            place-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        input[type="checkbox"]::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--text-main);
+            background-color: var(--text-main);
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        input[type="checkbox"]:checked {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+        }
+
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+
+        /* TRANSLATOR BUTTONS */
+        .translate-btns {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-translate {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-translate:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+        .main-content {
+            flex: 1;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            animation: fadeUp 0.6s ease-out 0.1s forwards;
+            opacity: 0;
+        }
+
+        .preview-header {
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .preview-header::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color) 0%, transparent 100%);
+        }
+
+        .canvas-wrapper {
+            background: #000;
+            border-radius: var(--radius-xl);
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            min-height: 350px;
+            padding: 20px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.2);
+            transition: var(--transition-smooth);
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto !important;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        /* BUTTONS & SELECTION AREA */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        button.btn-primary {
+            padding: 0 28px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 2;
+            min-width: 220px;
+            min-height: 52px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        button.btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4);
+            animation: floatPulse 2s infinite;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* =========================
+           CUSTOM POP-UP SELECTION MODAL
+        ========================= */
+        #selectionModalOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        #selectionModalOverlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .selection-modal {
+            background: var(--bg-base);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-xl);
+            width: 380px;
+            max-width: 90vw;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(99,102,241,0.15);
+            transform: translateY(30px) scale(0.95);
+            transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        #selectionModalOverlay.active .selection-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .selection-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .selection-modal-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .selection-modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            line-height: 1;
+        }
+
+        .selection-modal-close:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .selection-option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .selection-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            color: var(--text-main);
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .selection-btn:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
+
+        .selection-btn.selected {
+            background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(99,102,241,0.05));
+            border-color: var(--accent-primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .selection-btn.selected::after {
+            content: "✓";
+            color: var(--accent-primary);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* OVERLAY LOADING */
+        #renderOverlay, #translateOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        #renderOverlay.active, #translateOverlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .render-box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 0 30px rgba(99,102,241,0.25);
+        }
+
+        .render-box h2 {
+            font-size: 18px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .render-box p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .render-spinner {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.08);
+            border-top: 4px solid #6366f1;
+            margin: auto;
+            animation: spinRender 1s linear infinite;
+        }
+
+        @keyframes spinRender {
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+                overflow: auto;
+                height: auto;
+            }
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                max-height: none;
+                padding: 24px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+            .main-content {
+                width: 100%;
+                padding: 24px;
+            }
+            .canvas-wrapper {
+                min-height: 250px;
+                max-height: 60vh;
+            }
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            button.btn-primary {
+                width: 100%;
+            }
+            textarea {
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="position: absolute; opacity: 0; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+        <span style="font-family: 'Arial'; font-weight: bold;">preload</span>
+        <span style="font-family: 'Helvetica'; font-weight: bold;">preload</span>
+        <span style="font-family: 'Verdana'; font-weight: bold;">preload</span>
+    </div>
+
+    <div class="sidebar">
+        <div class="logo-area">
+            <img src="https://i.imgur.com/bVaehrq.gif" alt="Logo">
+            <h1>WILD C4RD SCREEN</h1>
+        </div>
+        
+        <div class="section-title">1. Gambar Latar</div>
+        <label class="drop-zone" for="imageUpload">
+            <h3>Klik Untuk Upload Screenshot</h3>
+            <p>Format PNG atau JPG didukung</p>
+            <input type="file" id="imageUpload" accept="image/*">
+        </label>
+
+        <div class="section-title">2. Pengaturan Tampilan</div>
+        <div class="control-group">
+            <div class="slider-label">
+                <span>Jenis Chatlog (Font)</span>
+            </div>
+            <!-- Custom Popup Trigger -->
+            <input type="hidden" id="fontSelect" value="Arial">
+            <button class="custom-select" id="btnFontSelect" onclick="openSelectionModal('font')">SAMP Classic (Arial)</button>
+        </div>
+
+        <div class="control-group">
+            <div class="slider-label">
+                <span>Ukuran Chatlog</span>
+                <span id="fontSizeVal">16px</span>
+            </div>
+            <input type="range" id="fontSizeSlider" min="11" max="30" value="16" oninput="updateFontSize(this.value)">
+        </div>
+
+        <div class="chat-container">
+            <div class="section-title">3. Input Chatlog</div>
+            <textarea id="topChatInput" oninput="render()" placeholder="Ketik atau paste chatlog atas di sini..."></textarea>
+            <textarea id="bottomChatInput" oninput="render()" placeholder="Ketik atau paste chatlog bawah di sini..."></textarea>
+            
+            <div class="control-group" style="margin-top: 15px;">
+                <div class="slider-label">
+                    <span>Background Teks</span>
+                </div>
+                <!-- Custom Popup Trigger -->
+                <input type="hidden" id="textBgSelect" value="transparent">
+                <button class="custom-select" id="btnBgSelect" onclick="openSelectionModal('background')">Hitam Transparan</button>
+            </div>
+
+            <div class="checkbox-group">
+                <label class="checkbox-item">
+                    <input type="checkbox" id="useStroke" checked onchange="render()"> 
+                    Gunakan Garis Tepi (Stroke)
+                </label>
+                <!-- Opsi Tambahan untuk Drop Shadow -->
+                <label class="checkbox-item">
+                    <input type="checkbox" id="useShadow" onchange="render()"> 
+                    Tambahkan Bayangan (Drop Shadow) Halus
+                </label>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 10px;">4. Translate Chatlog</div>
+        <div class="control-group" style="padding: 15px;">
+            <div class="translate-btns">
+                <button class="btn-translate" onclick="runTranslator('id', 'en')" style="width: 100%;">🇬🇧 Translate Chatlog!</button>
+            </div>
+            <label class="checkbox-item" style="margin-top: 8px;">
+                <input type="checkbox" id="useSlang" checked> 
+                Gunakan bahasa inggris slang.
+            </label>
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 10px; line-height: 1.4;">
+                * Menerjemahkan chatlog secara otomatis.
+            </p>
+        </div>
+
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <p style="font-size: 11px; color: #64748b; line-height: 1.5; text-align: center;">Made by @wildc4rd</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="preview-header">Preview</div>
+        <div class="canvas-wrapper">
+            <canvas id="chatCanvas"></canvas>
+        </div>
+        
+        <div class="action-buttons">
+            <!-- Custom Popup Trigger -->
+            <input type="hidden" id="aspectRatioSelect" value="16:9">
+            <button class="custom-select" id="btnRatioSelect" style="flex: 1; min-width: 160px;" onclick="openSelectionModal('ratio')">Rasio 16:9 (Widescreen)</button>
+
+            <!-- Custom Popup Trigger -->
+            <input type="hidden" id="qualitySelect" value="1080">
+            <button class="custom-select" id="btnQualitySelect" style="flex: 1; min-width: 140px;" onclick="openSelectionModal('quality')">Kualitas 1080p (Full HD)</button>
+
+            <button class="btn-primary" onclick="saveToDisk()">
+                💾 Download Gambar (.PNG)
+            </button>
+        </div>
+    </div>
+    
+    <div id="renderOverlay">
+        <div class="render-box">
+            <div class="render-spinner"></div>
+            <h2>Rendering Ultra Quality...</h2>
+            <p>Menyiapkan ekspor resolusi tinggi tanpa bikin gepeng</p>
+        </div>
+    </div>
+
+    <div id="translateOverlay">
+        <div class="render-box">
+            <div class="render-spinner"></div>
+            <h2>Translating RP dialogue...</h2>
+            <p>Menyesuaikan slang dan mengamankan kode warna</p>
+        </div>
+    </div>
+
+    <!-- CUSTOM POP-UP SELECTION MODAL -->
+    <div id="selectionModalOverlay">
+        <div class="selection-modal">
+            <div class="selection-modal-header">
+                <h3 id="selectionModalTitle">Pilih Opsi</h3>
+                <button class="selection-modal-close" onclick="closeSelectionModal()">&times;</button>
+            </div>
+            <div class="selection-option-list" id="selectionOptionList">
+                <!-- Opsi dirender via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('chatCanvas');
+        const ctx = canvas.getContext('2d');
+        const imageUpload = document.getElementById('imageUpload');
+        
+        let bgImage = null;
+        let currentFontSize = 16;
+        
+        const PURPLE_COLOR = "#D2A8FF"; 
+
+        /* =========================================
+           DATA & LOGIKA CUSTOM POP-UP SELECTION
+        ========================================= */
+        const popupData = {
+            font: {
+                title: "Pilih Jenis Chatlog (Font)",
+                targetInput: "fontSelect",
+                targetBtn: "btnFontSelect",
+                options: [
+                    { value: "Arial", label: "SAMP Classic (Arial)" },
+                    { value: "Helvetica", label: "SAMP Smooth (Helvetica)" },
+                    { value: "Verdana", label: "SAMP Wide (Verdana)" }
+                ]
+            },
+            background: {
+                title: "Pilih Background Teks",
+                targetInput: "textBgSelect",
+                targetBtn: "btnBgSelect",
+                options: [
+                    { value: "none", label: "Tanpa Background" },
+                    { value: "transparent", label: "Hitam Transparan" },
+                    { value: "solid", label: "Hitam Solid" }
+                ]
+            },
+            ratio: {
+                title: "Pilih Rasio Gambar",
+                targetInput: "aspectRatioSelect",
+                targetBtn: "btnRatioSelect",
+                options: [
+                    { value: "original", label: "Original (Sesuai Gambar)" },
+                    { value: "16:9", label: "Rasio 16:9 (Widescreen)" },
+                    { value: "4:3", label: "Rasio 4:3 (Classic)" },
+                    { value: "1:1", label: "Rasio 1:1 (Kotak)" }
+                ]
+            },
+            quality: {
+                title: "Pilih Kualitas Ekspor",
+                targetInput: "qualitySelect",
+                targetBtn: "btnQualitySelect",
+                options: [
+                    { value: "540", label: "Kualitas 540p" },
+                    { value: "720", label: "Kualitas 720p (HD)" },
+                    { value: "1080", label: "Kualitas 1080p (Full HD)" },
+                    { value: "1440", label: "Kualitas 2K (Ultra HD)" }
+                ]
+            }
+        };
+
+        function openSelectionModal(type) {
+            const data = popupData[type];
+            if(!data) return;
+
+            document.getElementById('selectionModalTitle').innerText = data.title;
+            const listContainer = document.getElementById('selectionOptionList');
+            listContainer.innerHTML = ''; 
+
+            const currentValue = document.getElementById(data.targetInput).value;
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = `selection-btn ${opt.value === currentValue ? 'selected' : ''}`;
+                btn.innerText = opt.label;
+                btn.onclick = () => {
+                    document.getElementById(data.targetInput).value = opt.value;
+                    document.getElementById(data.targetBtn).innerText = opt.label;
+                    
+                    closeSelectionModal();
+                    render(); 
+                };
+                listContainer.appendChild(btn);
+            });
+
+            document.getElementById('selectionModalOverlay').classList.add('active');
+        }
+
+        function closeSelectionModal() {
+            document.getElementById('selectionModalOverlay').classList.remove('active');
+        }
+        
+        document.getElementById('selectionModalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSelectionModal();
+            }
+        });
+
+        /* =========================================
+           CORE RENDER KANVAS
+        ========================================= */
+
+        function updateFontSize(val) {
+            currentFontSize = parseInt(val);
+            document.getElementById('fontSizeVal').innerText = val + "px";
+            render();
+        }
+
+        imageUpload.addEventListener('change', function(e) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                bgImage = new Image();
+                bgImage.onload = function() {
+                    render();
+                };
+                bgImage.src = event.target.result;
+            };
+            if(e.target.files[0]){
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        function drawTextLines(textValue, startY) {
+            if (!textValue || textValue.trim() === "") return;
+            const lines = textValue.split('\n');
+            const lineHeight = currentFontSize * 1.25;
+            let y = startY;
+            const xOffset = 25; 
+            
+            const bgType = document.getElementById('textBgSelect').value;
+
+            lines.forEach((line, index) => {
+                let currentX = xOffset;
+                
+                let baseColor = (index % 2 === 0) ? "#E6E6E6" : "#FFFFFF";
+                let currentColor = line.trim().startsWith('*') ? PURPLE_COLOR : baseColor;
+                
+                if(bgType !== "none" && line.trim() !== "") {
+                    let textWidth = 0;
+                    const parts = line.split(/(\{[A-Fa-f0-9]{6}\})/g);
+                    parts.forEach(part => {
+                        if (!part.match(/\{[A-Fa-f0-9]{6}\}/)) {
+                            textWidth += ctx.measureText(part).width;
+                        }
+                    });
+                    
+                    if(textWidth > 0) {
+                        ctx.fillStyle = bgType === "solid" ? "rgba(0, 0, 0, 1)" : "rgba(0, 0, 0, 0.45)";
+                        ctx.fillRect(currentX - 4, y - 2, textWidth + 8, lineHeight);
+                    }
+                }
+
+                const parts = line.split(/(\{[A-Fa-f0-9]{6}\})/g);
+
+                parts.forEach(part => {
+                    if (part.match(/\{[A-Fa-f0-9]{6}\}/)) {
+                        currentColor = "#" + part.substring(1, 7);
+                    } else if (part.length > 0) {
+                        
+                        // Menangani logika efek "Bayangan Halus" (Drop Shadow)
+                        if (document.getElementById('useShadow').checked) {
+                            ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+                            ctx.shadowBlur = Math.max(3, currentFontSize / 4);
+                            ctx.shadowOffsetX = 2;
+                            ctx.shadowOffsetY = 2;
+                        } else {
+                            ctx.shadowColor = "transparent";
+                            ctx.shadowBlur = 0;
+                            ctx.shadowOffsetX = 0;
+                            ctx.shadowOffsetY = 0;
+                        }
+
+                        if(document.getElementById('useStroke').checked) {
+                            ctx.strokeStyle = "black";
+                            ctx.lineJoin = "round";
+                            ctx.miterLimit = 2;
+                            ctx.lineWidth = Math.max(2, currentFontSize/6);
+                            ctx.strokeText(part, currentX, y);
+                        }
+                        
+                        ctx.fillStyle = currentColor;
+                        ctx.fillText(part, currentX, y);
+                        
+                        // Reset properties shadow agar tidak mempengaruhi elemen kanvas lainnya selanjutnya (bg/dll)
+                        ctx.shadowColor = "transparent";
+                        ctx.shadowBlur = 0;
+                        ctx.shadowOffsetX = 0;
+                        ctx.shadowOffsetY = 0;
+
+                        currentX += ctx.measureText(part).width;
+                    }
+                });
+                y += lineHeight;
+            });
+        }
+
+        function render() {
+            const topTextValue = document.getElementById('topChatInput').value || "";
+            const bottomTextValue = document.getElementById('bottomChatInput').value || "";
+            const selectedFont = document.getElementById('fontSelect').value;
+            const aspectRatio = document.getElementById('aspectRatioSelect').value;
+
+            let targetRatio = 16/9;
+            if (aspectRatio === '4:3') targetRatio = 4/3;
+            if (aspectRatio === '1:1') targetRatio = 1;
+
+            if (bgImage) {
+                if (aspectRatio === 'original') {
+                    canvas.width = bgImage.width;
+                    canvas.height = bgImage.height;
+                    ctx.drawImage(bgImage, 0, 0);
+                } else {
+                    let w = bgImage.width;
+                    let h = bgImage.height;
+                    let currentRatio = w / h;
+                    
+                    if (currentRatio > targetRatio) {
+                        canvas.height = h;
+                        canvas.width = h * targetRatio;
+                    } else {
+                        canvas.width = w;
+                        canvas.height = w / targetRatio;
+                    }
+                    
+                    let sx = (bgImage.width - canvas.width) / 2;
+                    let sy = (bgImage.height - canvas.height) / 2;
+                    ctx.drawImage(bgImage, sx, sy, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+                }
+            } else {
+                canvas.width = 1280;
+                canvas.height = 1280 / targetRatio;
+                ctx.fillStyle = "#000000"; 
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                if(topTextValue.trim() === "" && bottomTextValue.trim() === "") {
+                    ctx.fillStyle = "#334155";
+                    ctx.font = "500 22px 'Inter', Arial, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("Upload gambar untuk melihat hasil edit SSRP", canvas.width/2, canvas.height/2);
+                    ctx.textAlign = "left";
+                }
+            }
+
+            ctx.font = `bold ${currentFontSize}px "${selectedFont}", sans-serif`;
+            ctx.textBaseline = "top";
+
+            drawTextLines(topTextValue, 25);
+
+            if (bottomTextValue.trim() !== "") {
+                const bottomLines = bottomTextValue.split('\n');
+                const lineHeight = currentFontSize * 1.25;
+                const totalBottomHeight = bottomLines.length * lineHeight;
+                const startYBottom = canvas.height - totalBottomHeight - 25; 
+                
+                drawTextLines(bottomTextValue, startYBottom);
+            }
+        }
+
+        /* =========================================
+           TRANSLATOR & EKSPOR
+        ========================================= */
+
+        function applyIndoSlang(text) {
+            return text
+                .replace(/\b(gw|gua|gwa)\b/gi, "saya")
+                .replace(/\b(lu|lo|elo)\b/gi, "kamu")
+                .replace(/\b(bang|ngab|bro)\b/gi, "brother")
+                .replace(/\b(anjir|anjay|anj)\b/gi, "damn")
+                .replace(/\b(kek)\b/gi, "seperti")
+                .replace(/\b(dgn)\b/gi, "dengan")
+                .replace(/\b(yg)\b/gi, "yang")
+                .replace(/\b(kalo|klo)\b/gi, "kalau")
+                .replace(/\b(udah|dah)\b/gi, "sudah")
+                .replace(/\b(blm|blom)\b/gi, "belum");
+        }
+
+        function applyEnglishSlang(text) {
+            return text
+                .replace(/\byou are\b/gi, "you're")
+                .replace(/\bI am\b/gi, "I'm")
+                .replace(/\bgoing to\b/gi, "gonna")
+                .replace(/\bwant to\b/gi, "wanna")
+                .replace(/\bgot to\b/gi, "gotta")
+                .replace(/\bbrother\b/gi, "bro")
+                .replace(/\bmy friend\b/gi, "homie")
+                .replace(/\bwhat are you\b/gi, "watchu")
+                .replace(/\bwhat is up\b/gi, "wassup")
+                .replace(/\bcame to\b/gi, "pulled up to")
+                .replace(/\bhello\b/gi, "yo");
+        }
+
+        async function safelyTranslate(text, sourceLang, targetLang, useSlang) {
+            if (!text.trim()) return text;
+
+            const colorCodes = [];
+            let processedText = text.replace(/\{[A-Fa-f0-9]{6}\}/g, (match) => {
+                colorCodes.push(match);
+                return `[C${colorCodes.length - 1}]`;
+            });
+
+            if(useSlang && sourceLang === 'id') {
+                processedText = applyIndoSlang(processedText);
+            }
+
+            try {
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(processedText)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                let translatedText = '';
+                if(result && result[0]) {
+                    result[0].forEach(t => {
+                        if(t[0]) translatedText += t[0];
+                    });
+                } else {
+                    throw new Error("Format API berubah");
+                }
+
+                if(useSlang && targetLang === 'en') {
+                    translatedText = applyEnglishSlang(translatedText);
+                }
+
+                translatedText = translatedText.replace(/\[\s*C(\d+)\s*\]/gi, (match, p1) => {
+                    return colorCodes[parseInt(p1)] || match;
+                });
+
+                return translatedText;
+
+            } catch (err) {
+                console.error("Translation error:", err);
+                return null;
+            }
+        }
+
+        async function runTranslator(sourceLang, targetLang) {
+            const topInput = document.getElementById('topChatInput');
+            const bottomInput = document.getElementById('bottomChatInput');
+            
+            if(!topInput.value.trim() && !bottomInput.value.trim()) {
+                alert("Isi chatlog terlebih dahulu sebelum melakukan translate!");
+                return;
+            }
+
+            const overlay = document.getElementById('translateOverlay');
+            overlay.classList.add('active');
+            
+            const useSlang = document.getElementById('useSlang').checked;
+
+            try {
+                if(topInput.value.trim()) {
+                    const translatedTop = await safelyTranslate(topInput.value, sourceLang, targetLang, useSlang);
+                    if(translatedTop) topInput.value = translatedTop;
+                }
+
+                if(bottomInput.value.trim()) {
+                    const translatedBottom = await safelyTranslate(bottomInput.value, sourceLang, targetLang, useSlang);
+                    if(translatedBottom) bottomInput.value = translatedBottom;
+                }
+
+                render(); 
+
+            } catch(e) {
+                alert("Terjadi kesalahan pada server terjemahan. Coba lagi beberapa saat.");
+            } finally {
+                overlay.classList.remove('active');
+            }
+        }
+
+        async function saveToDisk() {
+            if (canvas.width === 0) {
+                return alert("Render dulu gambarnya!");
+            }
+
+            const overlay = document.getElementById('renderOverlay');
+            overlay.classList.add('active');
+
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            try {
+                const targetHeight = parseInt(document.getElementById('qualitySelect').value);
+                const currentRatio = canvas.width / canvas.height;
+                const targetWidth = Math.round(targetHeight * currentRatio);
+
+                const exportCanvas = document.createElement('canvas');
+                const exportCtx = exportCanvas.getContext('2d');
+
+                exportCanvas.width = targetWidth;
+                exportCanvas.height = targetHeight;
+
+                exportCtx.imageSmoothingEnabled = true;
+                exportCtx.imageSmoothingQuality = 'high';
+                exportCtx.drawImage(canvas, 0, 0, targetWidth, targetHeight);
+
+                const link = document.createElement('a');
+                const date = new Date().getTime();
+                
+                link.download = `SSRP_${targetHeight}p_${date}.png`;
+                link.href = exportCanvas.toDataURL('image/png');
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                exportCanvas.width = 0;
+                exportCanvas.height = 0;
+            } catch (error) {
+                console.error("Gagal melakukan ekspor gambar:", error);
+                alert("Terjadi kesalahan sistem saat mendownload. Silakan coba lagi.");
+            } finally {
+                overlay.classList.remove('active');
+            }
+        }
+
+        document.fonts.ready.then(() => {
+            render();
+            setTimeout(render, 500); 
+        });
+
+        window.onload = () => render();
+    </script>
+</body>
+</html>
